@@ -106,6 +106,12 @@ public final class PoopOwners {
 		return band < HEADING_BANDS ? line + ", " + owner.heading().getName() : line;
 	}
 
+	/** Forgotten with the world: the next one opened in this JVM has its own piles. */
+	public static void clear() {
+		owners.clear();
+		sinceSweep = 0;
+	}
+
 	private static long age(Owner owner, long now) {
 		return Math.max(0L, now - owner.stamp());
 	}
