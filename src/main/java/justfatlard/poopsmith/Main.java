@@ -347,6 +347,10 @@ public class Main implements ModInitializer {
 			PoopFlies.forget(handler.getPlayer().getUUID());
 		});
 		ServerLifecycleEvents.SERVER_STOPPING.register(server -> PlayerPoopManager.onServerStopping());
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+			DropTheater.clear();
+			PoopOwners.clear();
+		});
 		// The first-ever-Nether-entry scare is detected in PlayerPoopManager's
 		// per-tick loop (see checkFirstNetherEntry for why not an event)
 

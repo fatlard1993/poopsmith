@@ -147,4 +147,9 @@ public final class DropTheater {
 		if (FALLS.isEmpty()) return;
 		FALLS.removeIf(Fall::tick);
 	}
+
+	/** A fall still in the air when the server stops belongs to a world that is gone. */
+	public static void clear() {
+		FALLS.clear();
+	}
 }
