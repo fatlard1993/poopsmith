@@ -11,7 +11,8 @@ For what the mod is and how it plays, see [README.md](README.md).
 | `AnimalSize.java` | How much an animal leaves and how often, from how big it is |
 | `PoopOwners.java` | Who left a pile and how cold the trail is, for block-tip |
 | `PoopFlies.java` | The specks over a loose pile |
-| `PoopUrge.java` | Every animal's own randomly-seeded schedule |
+| `mixin/AnimalMixin.java` | Every animal's own randomly-seeded schedule, and how big a visit is; `BatMixin`, `VillagerMixin` and the water-creature mixins keep their own |
+| `PoopUrge.java` | How the llama's walk reads that schedule's urge and reports back |
 | `DropTheater.java` | A poop dropped off a ledge: the whistle down, the landing, the echo back up |
 | `LlamaPoopGoal.java` | Walking to the communal spot |
 | `player/PlayerPoopManager.java` | The bar, diarrhea, going voluntarily and otherwise |
