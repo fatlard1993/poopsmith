@@ -3,6 +3,10 @@
 		"Everything that eats, poops. Animals, players, villagers and bats leave piles, the piles rot down into fertiliser, and the shovelling is worth something."
 	],
 	"versions": {
+		"1.3.9": [
+			"A poop still falling when the server stops, and who left each pile, are forgotten with the world instead of carrying into the next one opened.",
+			"A mod menu icon: a cow leaning in from the edge, side-eyeing the poop pile it left on the grass, flies round it and a stink rising off it."
+		],
 		"1.3.8": [
 			"Describes itself in one short line of what it adds."
 		],
