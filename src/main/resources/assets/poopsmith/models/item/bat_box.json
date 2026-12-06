@@ -1,3 +1,22 @@
 {
-  "parent": "poopsmith:block/bat_box"
+  "parent": "poopsmith:block/bat_box",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        2.43,
+        -1.22,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    }
+  }
 }
