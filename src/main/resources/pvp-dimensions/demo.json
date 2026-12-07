@@ -1,5 +1,6 @@
 {
   "demo": {
+    "guide": { "name": "Poopsmith", "disguise": "minecraft:villager" },
     "name": "Poopsmith",
     "icon": "poopsmith:poop",
     "about": [
