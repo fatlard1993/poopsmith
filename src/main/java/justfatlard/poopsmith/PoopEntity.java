@@ -81,7 +81,7 @@ public class PoopEntity extends ThrowableItemProjectile {
 				0.0);
 		}
 		serverWorld.playSound(null, this.getX(), this.getY(), this.getZ(),
-			SoundEvents.SLIME_BLOCK_BREAK, SoundSource.NEUTRAL, 0.8F, 0.9F);
+			SoundEvents.SLIME_BLOCK.breakSound().orElseThrow().value(), SoundSource.NEUTRAL, 0.8F, 0.9F);
 		this.discard();
 	}
 }
