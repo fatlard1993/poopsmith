@@ -8,7 +8,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 
@@ -45,9 +45,9 @@ public class PoopLayerItem extends BlockItem {
 		BlockState state = level.getBlockState(pos);
 		Player player = context.getPlayer();
 
-		SoundType sound = state.getSoundType();
-		level.playSound(null, pos, sound.getPlaceSound(), SoundSource.BLOCKS,
-			(sound.getVolume() + 1.0F) / 2.0F, sound.getPitch() * 0.8F);
+		BlockSoundSet sound = state.getSounds(level);
+		sound.placeSound().ifPresent(place -> level.playSound(null, pos, place.value(), SoundSource.BLOCKS,
+			(sound.volume() + 1.0F) / 2.0F, sound.pitch() * 0.8F));
 		level.gameEvent(GameEvent.BLOCK_PLACE, pos, GameEvent.Context.of(player, state));
 
 		context.getItemInHand().consume(1, player);

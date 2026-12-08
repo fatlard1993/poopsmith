@@ -101,7 +101,7 @@ public final class DropTheater {
 			// The arrival sounds like what it arrived in: splat on ground, sploosh into
 			// water (with the dispersal cloud, since no layer was placed), sizzle into lava
 			var impact = switch (this.medium) {
-				case GROUND -> SoundEvents.SLIME_BLOCK_BREAK;
+				case GROUND -> SoundEvents.SLIME_BLOCK.breakSound().orElseThrow().value();
 				case WATER -> SoundEvents.GENERIC_SPLASH;
 				case LAVA -> SoundEvents.LAVA_EXTINGUISH;
 			};

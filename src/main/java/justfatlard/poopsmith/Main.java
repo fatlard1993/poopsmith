@@ -29,7 +29,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.Compostable;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -42,6 +41,7 @@ import org.slf4j.LoggerFactory;
 import java.util.List;
 import java.util.Set;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 public class Main implements ModInitializer {
 	public static final String MOD_ID = "poopsmith";
 	private static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
@@ -108,7 +108,7 @@ public class Main implements ModInitializer {
 			// animates, breaks, drops nothing and comes straight back. The full blocks were fine
 			// because 0.5 is exactly what mud and sand already weigh.
 			.strength(0.1F)
-			.sound(SoundType.MUD)
+			.sound(BlockSoundSets.MUD)
 			.randomTicks()
 			.setId(POOP_LAYER_BLOCK_KEY),
 		PoopLayerBlock.PILE_HEIGHTS
@@ -118,7 +118,7 @@ public class Main implements ModInitializer {
 		BlockBehaviour.Properties.of()
 			.mapColor(MapColor.COLOR_BROWN)
 			.strength(0.5F)
-			.sound(SoundType.MUD)
+			.sound(BlockSoundSets.MUD)
 			// Snow parity with the layers: drops need a shovel; a shovel-less
 			// break force-decays instead (see the AFTER handler below)
 			.requiresCorrectToolForDrops()
@@ -167,7 +167,7 @@ public class Main implements ModInitializer {
 			// animates, breaks, drops nothing and comes straight back. The full blocks were fine
 			// because 0.5 is exactly what mud and sand already weigh.
 			.strength(0.1F)
-			.sound(SoundType.SNOW)
+			.sound(BlockSoundSets.SNOW)
 			.setId(GUANO_LAYER_BLOCK_KEY),
 		PoopLayerBlock.SHEET_HEIGHTS,
 		false
@@ -177,7 +177,7 @@ public class Main implements ModInitializer {
 		BlockBehaviour.Properties.of()
 			.mapColor(MapColor.TERRACOTTA_WHITE)
 			.strength(0.5F)
-			.sound(SoundType.SAND)
+			.sound(BlockSoundSets.SAND)
 			.requiresCorrectToolForDrops()
 			.setId(GUANO_BLOCK_BLOCK_KEY)
 	);
@@ -186,7 +186,7 @@ public class Main implements ModInitializer {
 		BlockBehaviour.Properties.of()
 			.mapColor(MapColor.WOOD)
 			.strength(1.5F)
-			.sound(SoundType.WOOD)
+			.sound(BlockSoundSets.WOOD)
 			.setId(BAT_BOX_BLOCK_KEY)
 	);
 
