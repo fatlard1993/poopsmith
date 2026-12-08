@@ -9,14 +9,13 @@ import justfatlard.poopsmith.player.PlayerPoopManager;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.Commands;
-import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
@@ -24,8 +23,9 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.Compostable;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -39,6 +39,7 @@ import net.minecraft.core.component.DataComponents;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.List;
 import java.util.Set;
 
 public class Main implements ModInitializer {
@@ -284,22 +285,17 @@ public class Main implements ModInitializer {
 		Registry.register(BuiltInRegistries.ENTITY_TYPE, POOP_ID, POOP_ENTITY_TYPE);
 		PandoricalApi.registerEntityRenderer(POOP_ENTITY_TYPE, "thrown_item");
 
-		ResourceKey<CreativeModeTab> tabKey = ResourceKey.create(
-			Registries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath(MOD_ID, "poopsmith"));
-		CreativeModeTab poopsmithGroup = FabricCreativeModeTab.builder()
-			.title(Component.translatable("itemGroup.poopsmith.poopsmith"))
-			.icon(() -> new ItemStack(POOP_ITEM))
-			.displayItems((context, entries) -> {
-				entries.accept(new ItemStack(POOP_ITEM));
-				entries.accept(new ItemStack(POOP_LAYER_ITEM));
-				entries.accept(new ItemStack(POOP_BLOCK_ITEM));
-				entries.accept(new ItemStack(GUANO_ITEM));
-				entries.accept(new ItemStack(GUANO_LAYER_ITEM));
-				entries.accept(new ItemStack(GUANO_BLOCK_ITEM));
-				entries.accept(new ItemStack(BAT_BOX_ITEM));
-			})
-			.build();
-		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, tabKey, poopsmithGroup);
+		// Beside vanilla's kin: the droppings after bone meal, the fertiliser they are, in both tabs
+		// that list it; the blocks and layers after snow's, the layer they are modelled on; the bat
+		// box after the beehive
+		for (ResourceKey<CreativeModeTab> tab : List.of(CreativeModeTabs.TOOLS_AND_UTILITIES, CreativeModeTabs.INGREDIENTS)) {
+			CreativeModeTabEvents.modifyOutputEvent(tab)
+				.register(output -> output.insertAfter(Items.BONE_MEAL, POOP_ITEM, GUANO_ITEM));
+		}
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS)
+			.register(output -> output.insertAfter(Items.SNOW, POOP_BLOCK_ITEM, POOP_LAYER_ITEM, GUANO_BLOCK_ITEM, GUANO_LAYER_ITEM));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS)
+			.register(output -> output.insertAfter(Items.BEEHIVE, BAT_BOX_ITEM));
 
 		// The poop keybind is a Pandorical pooled keybind: no poopsmith client
 		// code exists at all. 10 is InputConstants.KEY_G in this snapshot's
