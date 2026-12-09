@@ -56,7 +56,7 @@ A poop dropped over an edge falls as far as there is world to fall through, with
 
 ## The Poop Item
 
-The poop item throws like a snowball. Hitting a player inflicts brief nausea and slowness. Landing on the ground fertilises where it lands, one layer's worth, so a thrown handful is muck arriving all at once rather than only a prank.
+The poop item throws like a snowball, from a hand or a dispenser. Hitting a player inflicts brief nausea and slowness. Landing on the ground fertilises where it lands, one layer's worth, so a thrown handful is muck arriving all at once rather than only a prank.
 
 **Poop block.** Nine poop items, three by three, craft a full block - the eight layers a heap stacks to and the one that caps it - which mines back into itself and crafts back into nine.
 
