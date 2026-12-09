@@ -39,6 +39,10 @@ public class PoopEntity extends ThrowableItemProjectile {
 		super(Main.POOP_ENTITY_TYPE, owner, world, stack);
 	}
 
+	public PoopEntity(Level world, double x, double y, double z, ItemStack stack) {
+		super(Main.POOP_ENTITY_TYPE, x, y, z, world, stack);
+	}
+
 	@Override
 	protected Item getDefaultItem() {
 		return Main.POOP_ITEM;

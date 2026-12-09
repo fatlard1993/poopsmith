@@ -14,6 +14,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.core.Registry;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -136,6 +137,8 @@ public class Main implements ModInitializer {
 		new Item.Properties()
 			.setId(POOP_ITEM_KEY)
 			.stacksTo(16)
+			// Thrown from a dispenser as from a hand: since 26.4 a dispenser does only what an item says
+			.dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE)
 			.component(DataComponents.COMPOSTABLE, COMPOSTABLE_MEDIUM)
 			.cookingFuel(FUEL_POOP_KEY)
 	);
