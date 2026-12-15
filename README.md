@@ -18,7 +18,7 @@ Piles stack like snow, one to eight layers, as poop accumulates. The first two l
 
 **Nothing you can trip over.** A pile has no collision at any depth, so a herd cannot wall itself into a corner of its own pen, and a path through a field stays a path.
 
-**Bigger animals leave more, and sooner.** How much and how often comes from the space the animal takes up - width squared by height, vanilla's own reckoning, and the same test farmland already uses to decide who is heavy enough to trample it. A rabbit is 0.08 and waits twice as long as usual; a cow is 1.1 and sets the pace; a horse is 3.1 and comes round a little sooner; a camel is 6.9 and leaves two layers when it goes. A modded moose sorts itself the same way.
+**Bigger animals leave more, and sooner.** How much and how often comes from the space the animal takes up: width squared by height, vanilla's own reckoning, and the same test farmland already uses to decide who is heavy enough to trample it. A rabbit is 0.08 and waits twice as long as usual; a cow is 1.1 and sets the pace; a horse is 3.1 and comes round a little sooner; a camel is 6.9 and leaves two layers when it goes. A modded moose sorts itself the same way.
 
 ## Flies
 
@@ -40,13 +40,13 @@ Shovel is the right tool. Breaking any poop or guano without one forces the deca
 
 **Pooper Scooper** is a shovel enchantment of three levels, ordinary enough to turn up in an enchanting table, on a villager's trades, or in loot. Each level finds one more poop or guano in a pile than was strictly in it, so a full stack under a level III shovel comes up three richer. Somebody has to want this job.
 
-An animal standing in a crop when it goes leaves no pile: the crop gets a bonemeal's growth on the spot, and a big animal's double helping feeds the plants round it too, so a pen fenced over a field grows the field. Layers rot away on random ticks, a layer at a time, taking about half a Minecraft day each. A rotting layer feeds the ground below it - or the crops planted alongside, with the green particle burst - roughly one time in four.
+An animal standing in a crop when it goes leaves no pile: the crop gets a bonemeal's growth on the spot, and a big animal's double helping feeds the plants round it too, so a pen fenced over a field grows the field. Layers rot away on random ticks, a layer at a time, taking about half a Minecraft day each. A rotting layer feeds the ground below it (or the crops planted alongside), with the green particle burst, roughly one time in four.
 
 **A pile that keeps being added to keeps living.** Decay is per layer, so every fresh deposit buys the heap another layer's worth of time. Somewhere a herd stands all day gains faster than it rots and needs shovelling; ground the animals only cross now and then clears itself. Room is the other answer to muck, and the cheaper one.
 
-**A heap on a poop block does not rot at all.** A block underneath is not ground with muck on it, it is muck somebody packed - a pit they dug, a corner they fenced - and the layers riding on top are the same heap still being built. A midden keeps until it is shovelled. Guano never rotted in the first place.
+**A heap on a poop block does not rot at all.** A block underneath is not ground with muck on it, it is muck somebody packed (a pit they dug, a corner they fenced), and the layers riding on top are the same heap still being built. A midden keeps until it is shovelled. Guano never rotted in the first place.
 
-**Muck on bare tilled ground sows it.** Bonemeal does nothing to farmland with nothing in it, so a layer rotting there, a pile broken there, or a handful thrown there plants instead: one crop, drawn from the ones growing within three blocks, counted rather than listed, so a wheat field mostly reseeds itself and a mixed garden comes up mixed. Nothing growing in reach means nothing to carry and the charge goes off as a puff - seed has to come from somewhere, and muck has been through something that ate a field.
+**Muck on bare tilled ground sows it.** Bonemeal does nothing to farmland with nothing in it, so a layer rotting there, a pile broken there, or a handful thrown there plants instead: one crop, drawn from the ones growing within three blocks, counted rather than listed, so a wheat field mostly reseeds itself and a mixed garden comes up mixed. Nothing growing in reach means nothing to carry and the charge goes off as a puff: seed has to come from somewhere, and muck has been through something that ate a field.
 
 ## Off A Ledge
 
@@ -56,7 +56,7 @@ A poop dropped over an edge falls as far as there is world to fall through, with
 
 The poop item throws like a snowball, from a hand or a dispenser. Hitting a player inflicts brief nausea and slowness. Landing on the ground fertilises where it lands, one layer's worth, so a thrown handful is muck arriving all at once rather than only a prank.
 
-**Poop block.** Nine poop items, three by three, craft a full block - the eight layers a heap stacks to and the one that caps it - which mines back into itself and crafts back into nine.
+**Poop block.** Nine poop items, three by three, craft a full block (the eight layers a heap stacks to and the one that caps it), which mines back into itself and crafts back into nine.
 
 **Composting.** Both the poop item (moderate chance) and poop block (high chance) feed the composter.
 
