@@ -1,6 +1,6 @@
 # Poopsmith
 
-A Minecraft Fabric mod. Everything that eats, poops.
+Everything that eats, poops.
 
 ## Screenshots
 
@@ -10,17 +10,15 @@ A Minecraft Fabric mod. Everything that eats, poops.
 
 ## What This Mod Does
 
-Animals drop layers on their own daily schedule, players carry a server-tracked digestive tract, villagers use the privy if the village built one, bats pay their way in guano, and the poop rots down into fertiliser. It is a nutrient cycle with a punchline, and the punchline is load-bearing: the reason to shovel the street is that the shovelling is worth something.
-
-The mod ships a PvP Dimensions demo to try it in: survival with PvP off, a Pooper Scooper III shovel, raw beef and a field to grow in the starting kit.
+Animals drop layers on their own daily schedule, players carry a digestive tract, villagers use the privy if the village built one, bats pay their way in guano, and the poop rots down into fertiliser. It is a nutrient cycle with a punchline, and the punchline is load-bearing: the reason to shovel the street is that the shovelling is worth something.
 
 ## Piles
 
-A snow-layer-alike block (1-8 layers) that stacks as poop accumulates. The first two layers render as chunky piles rather than flat sheets, and a third packs them down into a sheet no taller. That is all a loose heap takes: a fourth deposit slides to one of the eight tiles around it instead, so a busy spot spreads into a wide field rather than growing a tower. Only once every tile it could roll to is at three does the patch climb, a layer at a time on whichever pile is lowest, so it thickens as a mat. Natural accumulation stops at the full 8 layers, and where the pile is held in, by walls on all four sides (a latrine pit, a fenced corner, a hole you dug) or a poop block underneath, the ninth deposit packs it into a poop block: nine poop to a block, the same nine it crafts from. Shovel is the right tool; mining drops one poop item per layer.
+Piles stack like snow, one to eight layers, as poop accumulates. The first two layers render as chunky piles rather than flat sheets, and a third packs them down into a sheet no taller. That is all a loose heap takes: a fourth deposit slides to one of the eight tiles around it instead, so a busy spot spreads into a wide field rather than growing a tower. Only once every tile it could roll to is at three does the patch climb, a layer at a time on whichever pile is lowest, so it thickens as a mat. Natural accumulation stops at the full 8 layers, and where the pile is held in, by walls on all four sides (a latrine pit, a fenced corner, a hole you dug) or a poop block underneath, the ninth deposit packs it into a poop block: nine poop to a block, the same nine it crafts from. Shovel is the right tool; mining drops one poop item per layer.
 
 **Nothing you can trip over.** A pile has no collision at any depth, so a herd cannot wall itself into a corner of its own pen, and a path through a field stays a path.
 
-**Bigger animals leave more, and sooner.** How much and how often comes from the space the animal takes up - width squared by height, vanilla's own reckoning, and the same test farmland already uses to decide who is heavy enough to trample it. A rabbit is 0.08 and waits twice as long as usual; a cow is 1.1 and sets the pace; a horse is 3.1 and comes round a little sooner; a camel is 6.9 and leaves two layers when it goes. No table of entity ids to maintain, so a modded moose sorts itself.
+**Bigger animals leave more, and sooner.** How much and how often comes from the space the animal takes up - width squared by height, vanilla's own reckoning, and the same test farmland already uses to decide who is heavy enough to trample it. A rabbit is 0.08 and waits twice as long as usual; a cow is 1.1 and sets the pace; a horse is 3.1 and comes round a little sooner; a camel is 6.9 and leaves two layers when it goes. A modded moose sorts itself the same way.
 
 ## Flies
 
@@ -64,7 +62,15 @@ The poop item throws like a snowball, from a hand or a dispenser. Hitting a play
 
 ## The Digestive Tract
 
-Food goes to the stomach, which is the vanilla hunger bar, and becomes waste as that drains: every hunger point spent adds 3 to a persistent 0-100 bar. Raw meat, rotten flesh, and suspicious foods add a hefty 25 on the spot, with a ~30% diarrhea risk. Diarrhea fills the bar rapidly for ~90 seconds under Hunger + Nausea, and persists through relogging. The bar renders as a digestive tract that takes over the vanilla hunger bar's exact rectangle and no more: a stomach at the left filling with amber as you eat, its outlet feeding a pink intestine that squiggles rightward and fills with brown as you don't poop, and a sphincter at the end that a poop icon briefly pops out of when you do. Clients whose Pandorical build can suppress vanilla HUD elements get it in place of the drumsticks; older ones keep the drumsticks and get the tract one row higher. Poop voluntarily with a keybind (default `G`, rebindable in the controls screen under the Pandorical category) or `/poop`, once the bar is at 20 or more, or involuntarily at 100. Either way: a layer at your feet, a fart, a hunger point, and a reset bar. Sneak while pooping to aim it one block behind you, dropping into whatever is down there, which is exactly how you use a latrine pit with dignity. Aimed at a crop it is manure instead: the plant gets a bonemeal's growth and no pile is ever left in the row (a crop grown out just wastes it), and a double deuce (bar at 80 or more) feeds the plants round it as well. Anywhere else a double deuce is two layers, and aimed behind you both go behind you. Also: your first ever step into the Nether carries a 50% chance of an immediate accident, rolled exactly once per player, regardless of how empty you thought you were.
+Food goes to the stomach, which is the vanilla hunger bar, and becomes waste as that drains: every hunger point spent adds 3 to a persistent 0-100 bar. Raw meat, rotten flesh, and suspicious foods add a hefty 25 on the spot, with a ~30% diarrhea risk. Diarrhea fills the bar rapidly for ~90 seconds under Hunger + Nausea, and persists through relogging.
+
+The bar renders as a digestive tract that takes over the vanilla hunger bar's exact rectangle and no more: a stomach at the left filling with amber as you eat, its outlet feeding a pink intestine that squiggles rightward and fills with brown as you don't poop, and a sphincter at the end that a poop icon briefly pops out of when you do.
+
+Poop voluntarily with a keybind (default `G`, rebindable in the controls screen under the Pandorical category) or `/poop`, once the bar is at 20 or more, or involuntarily at 100. Either way: a layer at your feet, a fart, a hunger point, and a reset bar.
+
+Sneak while pooping to aim it one block behind you, dropping into whatever is down there, which is exactly how you use a latrine pit with dignity. Aimed at a crop it is manure instead: the plant gets a bonemeal's growth and no pile is ever left in the row (a crop grown out just wastes it), and a double deuce (bar at 80 or more) feeds the plants round it as well. Anywhere else a double deuce is two layers, and aimed behind you both go behind you.
+
+Your first ever step into the Nether carries a 50% chance of an immediate accident, rolled exactly once per player, regardless of how empty you thought you were.
 
 The bar is per player and survives a relog. It does **not** survive a death: you come back empty, which is the one mercy in the whole system.
 
@@ -80,7 +86,7 @@ Villagers poop too: roughly once per day, never at night and never mid-sleep. Wh
 - **The compost pit rule**: poop layers stacked on top of a poop block count as held in, so they keep climbing to the full 8 layers and the ninth deposit converts the stack into a new full poop block. This works anywhere, not just latrines, so any poop block you place becomes the seed of a slowly rising compost column: standing on one counts as contained, so the stack above it packs down into another block instead of stopping at eight. A latrine pit therefore fills itself into solid poop blocks over time; clean it out by mining (shovel), which is the harvest.
 - **No latrine?** Villagers fall back to the communal street pile (the same one llamas use), or failing that, wherever they happen to be standing. Streets of a latrine-less village will show it.
 - **Llama etiquette, amended**: llamas actively avoid latrine stacks and stick to street piles. The latrine is for villagers; the llama knows its place.
-- **Latrine quests**: with [village-quests](https://github.com/fatlard1993/village-quests) installed, villagers hand out latrine work: shoveling a town whose streets have accumulated too many open-air piles, cleaning out a pit that has filled with converted poop blocks (mine and deliver the proof), and digging a village its first latrine, with the quest text teaching the seed-block mechanic outright. The dig reward includes spare seed blocks, so the practice spreads. Scooping a pile of poop or guano inside a village earns a little reputation too, at most once a minute. And mind where you go: a villager who watches you poop in the open remembers, and will bring it up. A covered pit keeps your business your own.
+- **Latrine quests**: with [village-quests](https://github.com/fatlard1993/village-quests) installed, villagers hand out latrine work: shovelling a town whose streets have accumulated too many open-air piles, cleaning out a pit that has filled with converted poop blocks (mine and deliver the proof), and digging a village its first latrine, with the quest text teaching the seed-block mechanic outright. The dig reward includes spare seed blocks, so the practice spreads. Scooping a pile of poop or guano inside a village earns a little reputation too, at most once a minute. And mind where you go: a villager who watches you poop in the open remembers, and will bring it up. A covered pit keeps your business your own.
 - **The poopsmith**: rarely, a nitwit is born to a higher calling. Nothing about the villager changes except that it is, quietly and permanently, a poopsmith, and it wears its orange work gloves with pride.
 
 ## The Guano Economy
@@ -92,14 +98,20 @@ Bats finally earn their keep. Every bat drops guano roughly once per day on its 
 - **Gunpowder**: 1 guano + 1 charcoal + 1 sulfur makes 5 gunpowder. Charcoal specifically, coal will not do, and either ordinary or potent sulfur works. Saltpeter, charcoal and brimstone: the real recipe, and the guano is the saltpeter.
 - **Dung fuel**: the whole family burns. Poop and poop layers smelt about 1.5 items each, guano and guano layers twice that, and the full blocks run a furnace for 9 of their item's worth. Nothing beats coal per item; the point is having somewhere useful to shovel it all.
 
-## Pandorical
+## For server owners
+
+### Pandorical
 
 Poopsmith goes on the server only, and **Pandorical is required there and on every player's client**: the piles, blocks and items are new to the game, and a client without Pandorical has no entry for them. Pandorical also draws the digestive bar and carries the poop key, so no Poopsmith jar is needed on a client.
 
-## Development
+### Demo
+
+The mod ships a PvP Dimensions demo to try it in: survival with PvP off, a Pooper Scooper III shovel, raw beef and a field to grow in the starting kit.
+
+### Development
 
 Installing and the map of the source are in [DEVELOPMENT.md](DEVELOPMENT.md).
 
-## License
+### License
 
 MIT, see [LICENSE](LICENSE).
