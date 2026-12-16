@@ -2,6 +2,12 @@ plugins {
 	id 'net.fabricmc.fabric-loom' version '1.19.7'
 }
 
+// Pandorical splits its environment source sets, so its client-only classes are not on the
+// classpath a plain project dependency provides; the tests press the action menus' buttons as the
+// client does.
+evaluationDependsOn(':pandorical')
+def pandoricalClientClasses = project(':pandorical').sourceSets.client.output
+
 version = project.mod_version
 group = project.maven_group
 
@@ -130,6 +136,10 @@ fabricApi {
 		enableClientGameTests = true
 		eula = true
 	}
+}
+
+dependencies {
+	gametestCompileOnly(pandoricalClientClasses)
 }
 
 // Pandorical's test kit, Pictures included.

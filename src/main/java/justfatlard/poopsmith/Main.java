@@ -313,14 +313,26 @@ public class Main implements ModInitializer {
 		// on a plain client had no way to do either and met this mod only as accidents. The command
 		// is the way in that needs nothing installed.
 		CommandRegistrationCallback.EVENT.register((dispatcher, registry, environment) ->
-			dispatcher.register(Commands.literal("poop").executes(context -> {
-				PlayerPoopManager.tryManualPoop(context.getSource().getPlayerOrException());
-				return 1;
-			})));
+			dispatcher.register(Commands.literal("poop")
+				.executes(context -> {
+					PlayerPoopManager.tryManualPoop(context.getSource().getPlayerOrException());
+					return 1;
+				})
+				// Aiming is sneak and the key together, and on a pad both sit under the left thumb.
+				// A word on the command is the aim without the chord, and the button below presses it.
+				.then(Commands.literal("behind").executes(context -> {
+					PlayerPoopManager.tryManualPoop(context.getSource().getPlayerOrException(), true);
+					return 1;
+				}))));
 		PandoricalApi.commandHelp().describe("/poop",
 			"Go, if you need to. Says how you are getting on if you do not.");
+		PandoricalApi.commandHelp().describe("/poop behind",
+			"Go one block behind you, as sneaking aims it: into a pit at your back, or onto a crop.");
 		PandoricalApi.actionMenus().suggestButton(justfatlard.pandorical.api.ActionMenuApi.Button
 			.runs(MOD_ID + ":poop", "Poop", "poop"));
+		// Its own picture, a layer rather than the item, so the two read as two buttons.
+		PandoricalApi.actionMenus().suggestButton(justfatlard.pandorical.api.ActionMenuApi.Button
+			.runs(MOD_ID + ":poop_layer", "Poop behind", "poop behind"));
 
 		ServerTickEvents.END_SERVER_TICK.register(PlayerPoopManager::onServerTick);
 		ServerTickEvents.END_SERVER_TICK.register(PoopFlies::onServerTick);

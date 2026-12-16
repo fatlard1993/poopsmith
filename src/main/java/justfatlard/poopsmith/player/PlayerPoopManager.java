@@ -196,6 +196,15 @@ public final class PlayerPoopManager {
 
 	/** Handles the PoopC2S keybind payload; the server validates everything. */
 	public static void tryManualPoop(ServerPlayer player) {
+		tryManualPoop(player, false);
+	}
+
+	/**
+	 * Going on purpose. {@code behind} aims it one block behind, as sneaking does: the same aim
+	 * for a player who cannot hold sneak and press the key at once, which on a pad are both under
+	 * the left thumb.
+	 */
+	public static void tryManualPoop(ServerPlayer player, boolean behind) {
 		MinecraftServer server = player.level().getServer();
 		if (server == null) return;
 		PoopLevelData data = PoopLevelData.get(server);
@@ -204,7 +213,7 @@ public final class PlayerPoopManager {
 				Component.translatable("message.poopsmith.not_ready").withStyle(ChatFormatting.GRAY), true);
 			return;
 		}
-		poop(player, data, null);
+		poop(player, data, null, behind);
 	}
 
 	private static void addLevel(ServerPlayer player, int amount) {
@@ -215,7 +224,7 @@ public final class PlayerPoopManager {
 		int after = data.setLevel(player.getUUID(), before + amount);
 		if (after == before) return;
 		if (after >= PoopLevelData.MAX_LEVEL) {
-			poop(player, data, "message.poopsmith.accident");
+			poop(player, data, "message.poopsmith.accident", false);
 		} else {
 			DigestiveHud.showOrUpdate(player, after);
 		}
@@ -225,9 +234,10 @@ public final class PlayerPoopManager {
 	 * Shared voluntary/accident resolution: layer (or water cloud), fart,
 	 * reset, hunger cost. {@code accidentMessageKey} null means voluntary;
 	 * otherwise the accident extras (nausea, message) apply with that lang
-	 * key, so the nether scare can speak in its own voice.
+	 * key, so the nether scare can speak in its own voice. {@code behind}
+	 * aims a voluntary one behind without sneaking.
 	 */
-	private static void poop(ServerPlayer player, PoopLevelData data, String accidentMessageKey) {
+	private static void poop(ServerPlayer player, PoopLevelData data, String accidentMessageKey, boolean behind) {
 		ServerLevel world = (ServerLevel) player.level();
 		boolean doubleDeuce = data.getLevel(player.getUUID()) >= DOUBLE_DEUCE_LEVEL;
 
@@ -242,7 +252,7 @@ public final class PlayerPoopManager {
 			// Crouching aims it behind you; standing drops it where you stand. Either way it has
 			// to reach the ground to land, and the ground can be a few blocks down - off a ledge,
 			// over a pit, on a stair - so both aims fall the same distance before giving up.
-			boolean aiming = accidentMessageKey == null && player.isShiftKeyDown();
+			boolean aiming = accidentMessageKey == null && (behind || player.isShiftKeyDown());
 			net.minecraft.core.BlockPos aim = aiming
 				? player.blockPosition().relative(player.getDirection().getOpposite())
 				: player.blockPosition();
@@ -362,7 +372,7 @@ public final class PlayerPoopManager {
 		if (data.hasEnteredNether(player.getUUID())) return;
 		data.markEnteredNether(player.getUUID());
 		if (player.getRandom().nextFloat() < 0.5F) {
-			poop(player, data, "message.poopsmith.nether_accident");
+			poop(player, data, "message.poopsmith.nether_accident", false);
 		}
 	}
 

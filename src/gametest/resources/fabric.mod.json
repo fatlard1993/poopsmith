@@ -12,7 +12,8 @@
 			"justfatlard.poopsmith.gametest.Showcase",
 			"justfatlard.poopsmith.gametest.CreativeTabPlacing",
 			"justfatlard.poopsmith.gametest.DispenserThrows",
-			"justfatlard.poopsmith.gametest.StandInsSoundAlike"
+			"justfatlard.poopsmith.gametest.StandInsSoundAlike",
+			"justfatlard.poopsmith.gametest.AimedFromMenu"
 		]
 	},
 	"depends": {

@@ -68,7 +68,7 @@ The bar renders as a digestive tract that takes over the vanilla hunger bar's ex
 
 Poop voluntarily with a keybind (default `G`, rebindable in the controls screen under the Pandorical category) or `/poop`, once the bar is at 20 or more, or involuntarily at 100. Either way: a layer at your feet, a fart, a hunger point, and a reset bar.
 
-Sneak while pooping to aim it one block behind you, dropping into whatever is down there, which is exactly how you use a latrine pit with dignity. Aimed at a crop it is manure instead: the plant gets a bonemeal's growth and no pile is ever left in the row (a crop grown out just wastes it), and a double deuce (bar at 80 or more) feeds the plants round it as well. Anywhere else a double deuce is two layers, and aimed behind you both go behind you.
+Sneak while pooping to aim it one block behind you, dropping into whatever is down there, which is exactly how you use a latrine pit with dignity. Sneak and the key together is a chord a controller cannot always make, so the same aim is a button too: **Poop behind** on the Server page of the action menus (J, or up on a controller's d-pad), or `/poop behind`, aims it behind you standing up. Aimed at a crop it is manure instead: the plant gets a bonemeal's growth and no pile is ever left in the row (a crop grown out just wastes it), and a double deuce (bar at 80 or more) feeds the plants round it as well. Anywhere else a double deuce is two layers, and aimed behind you both go behind you.
 
 Your first ever step into the Nether carries a 50% chance of an immediate accident, rolled exactly once per player, regardless of how empty you thought you were.
 
