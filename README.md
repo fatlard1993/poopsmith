@@ -4,9 +4,7 @@
 
 Everything that eats, poops.
 
-![A paddock that has been lived in: a mat of piles spreading across it, and the herd that left them](paddock.png)
-![A village privy on its dirt street, a villager at the door, and the piles of those who did not make it](latrine.png)
-![A roost paying its way: a bat box on the wall and the bed of guano built up under it](roost.png)
+![A paddock that has been lived in: a mat of piles spreading across it, and the herd that left them](screenshots/paddock.jpg)
 
 ## What this mod does
 
@@ -89,9 +87,13 @@ Villagers poop too: roughly once per day, never at night and never mid-sleep. Wh
 - **Latrine quests**: with [village-quests](https://github.com/fatlard1993/village-quests) installed, villagers hand out latrine work: shovelling a town whose streets have accumulated too many open-air piles, cleaning out a pit that has filled with converted poop blocks (mine and deliver the proof), and digging a village its first latrine, with the quest text teaching the seed-block mechanic outright. The dig reward includes spare seed blocks, so the practice spreads. Scooping a pile of poop or guano inside a village earns a little reputation too, at most once a minute. And mind where you go: a villager who watches you poop in the open remembers, and will bring it up. A covered pit keeps your business your own.
 - **The poopsmith**: rarely, a nitwit is born to a higher calling. Nothing about the villager changes except that it is, quietly and permanently, a poopsmith, and it wears its orange work gloves with pride.
 
+![A village privy on its dirt street, a villager at its wall, and the piles of those who did not make it](screenshots/latrine.jpg)
+
 ## The guano economy
 
 Bats finally earn their keep. Every bat drops guano roughly once per day on its own schedule, and the guano falls from the roost: it lands as a pale grey layer on the first surface below, cave floors included. Guano layers stack like poop layers but never rot: a roost builds a bed of it where it falls, eight layers deep and then packed into guano blocks, open cave floor or not, for somebody to come and quarry. A shovel harvests one guano per layer, and breaking guano without one forces the growth out of it the way it does for poop.
+
+![A roost paying its way: a bat box on the wall and the bed of guano built up under it](screenshots/roost.jpg)
 
 - **Guano**: edible, barely nutritious, always eatable even on a full stomach. That last part matters because eating guano cures active diarrhea on the spot, clearing the Hunger and Nausea that come with it. It also tops the composter chart: one guano is one guaranteed compost level, richer than any poop. Nine guano craft a decorative guano block, and it crafts back into nine; it composts and burns just as well.
 - **Bat box**: a wall-shelf-shaped box that generates guano without needing an actual bat nearby (the guano in the recipe is the lure). It only produces when it would make a decent roost: open sky above, at least 2 blocks of clearance below, and water within about 8 blocks. When happy it makes roughly 3 guano per day and stores up to 6; right-click with an empty hand to collect, and a comparator reads the fill level. Crafted from 7 planks around 1 wild guano, so the first one is always foraged. With [village-quests](https://github.com/fatlard1993/village-quests) installed, a farmer who trusts you (25 reputation) sells one for 8 emeralds and tells you where to hang it.
