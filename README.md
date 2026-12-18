@@ -4,13 +4,11 @@
 
 Everything that eats, poops.
 
-## Screenshots
-
 ![A paddock that has been lived in: a mat of piles spreading across it, and the herd that left them](paddock.png)
 ![A village privy on its dirt street, a villager at the door, and the piles of those who did not make it](latrine.png)
 ![A roost paying its way: a bat box on the wall and the bed of guano built up under it](roost.png)
 
-## What This Mod Does
+## What this mod does
 
 Animals drop layers on their own daily schedule, players carry a digestive tract, villagers use the privy if the village built one, bats pay their way in guano, and the poop rots down into fertiliser. It is a nutrient cycle with a punchline, and the punchline is load-bearing: the reason to shovel the street is that the shovelling is worth something.
 
@@ -26,17 +24,17 @@ Piles stack like snow, one to eight layers, as poop accumulates. The first two l
 
 A loose pile of one to three layers draws a few near-black specks zig-zagging over it in short darting legs, close up and during daylight hours only. Put any block on top, or stack it past three layers, and they stop. Guano attracts none, so a roost stays quiet.
 
-## Reading A Pile
+## Reading a pile
 
 With [block-tip](https://github.com/fatlard1993/block-tip) installed, a pile of one to three layers names what left it and how cold the trail has gone: `Cow, fresh, north`, then `warm`, then `soft`, then just `Old`. A hundred seconds a band, so a pile that still talks is a quarter of a day old at most. The kind only, never the individual. The heading is the way it was facing as it went and only the first two bands carry it: cold sign keeps its maker, not its direction. A pile two different animals have been at reads Old at any age. A stack taller than a loose heap says nothing at all: it is a heap somebody built, not a trail somebody left, so the piles that talk are exactly the wild ones out in the street and a latrine keeps its users anonymous. None of it is written to disk: a restart forgets every trail.
 
-## Who Goes, And Where
+## Who goes, and where
 
 Every animal poops on its own randomly-seeded schedule (no dawn chorus), with a suitably undignified sound: at least once per Minecraft day for a cow and anything bigger, every other day or so for the smallest. Water animals (fish, squid, dolphins) do it too, in the water, as fish do: a brown cloud that disperses in the current instead of a layer, which also applies to anyone or anything pooping while swimming.
 
 **Llamas.** Llamas and trader llamas walk to the nearest existing poop pile within ~16 blocks and go there, founding a communal spot in place when none exists. A llama that can't reach the spot in time has an accident where it stands.
 
-## Shovelling It
+## Shovelling it
 
 Shovel is the right tool. Breaking any poop or guano without one forces the decay instead, so the growth still happens and the items do not: one growth charge per layer, nine for a full block.
 
@@ -50,11 +48,11 @@ An animal standing in a crop when it goes leaves no pile: the crop gets a boneme
 
 **Muck on bare tilled ground sows it.** Bonemeal does nothing to farmland with nothing in it, so a layer rotting there, a pile broken there, or a handful thrown there plants instead: one crop, drawn from the ones growing within three blocks, counted rather than listed, so a wheat field mostly reseeds itself and a mixed garden comes up mixed. Nothing growing in reach means nothing to carry and the charge goes off as a puff: seed has to come from somewhere, and muck has been through something that ate a field.
 
-## Off A Ledge
+## Off a ledge
 
 A poop dropped over an edge falls as far as there is world to fall through, with a descending whistle for exactly as long as the fall and then the landing: a splat on ground, a sploosh into water, a sizzle into lava. The splat's echo back up to you gets fainter the longer the drop, because a hundred blocks down is barely audible, and that distance is the joke. A hundred-block drop earns the **Off a Cliff** advancement.
 
-## The Poop Item
+## The poop item
 
 The poop item throws like a snowball, from a hand or a dispenser. Hitting a player inflicts brief nausea and slowness. Landing on the ground fertilises where it lands, one layer's worth, so a thrown handful is muck arriving all at once rather than only a prank.
 
@@ -62,7 +60,7 @@ The poop item throws like a snowball, from a hand or a dispenser. Hitting a play
 
 **Composting.** Both the poop item (moderate chance) and poop block (high chance) feed the composter.
 
-## The Digestive Tract
+## The digestive tract
 
 Food goes to the stomach, which is the vanilla hunger bar, and becomes waste as that drains: every hunger point spent adds 3 to a persistent 0-100 bar. Raw meat, rotten flesh, and suspicious foods add a hefty 25 on the spot, with a ~30% diarrhea risk. Diarrhea fills the bar rapidly for ~90 seconds under Hunger + Nausea, and persists through relogging.
 
@@ -76,22 +74,22 @@ Your first ever step into the Nether carries a 50% chance of an immediate accide
 
 The bar is per player and survives a relog. It does **not** survive a death: you come back empty, which is the one mercy in the whole system.
 
-## Bed Accidents
+## Bed accidents
 
 Going to sleep on a nearly full intestine is a roll of the dice: nothing at 70 or under, ramping to about 1 in 3 just short of full. A full bar or the runs is no roll at all: it happens. It lands a couple of seconds into the sleep screen, close enough to hear, as a pile on the bed, sitting on the mattress, which a shovel takes off again. The bar empties and the hunger point is spent as if you had gone properly, and you wake to a quiet "Not again". The bed itself is left alone.
 
-## Village Latrines
+## Village latrines
 
 Villagers poop too: roughly once per day, never at night and never mid-sleep. Where they go depends on the plumbing:
 
 - **The latrine**: a small privy hut whose floor opens onto a pit lined at the bottom with a poop block. It comes in one variant per village biome, built from the same materials vanilla's own houses use there (oak in plains, spruce in taiga, spruce over packed ice with a snow-capped roof in snowy, acacia in savanna, and sandstone with a slab roof and open windows in desert), so a village gets the privy that matches its houses. Naturally generated villages can include one (it joins the vanilla house pools) and get the deep four-block pit, dug out under the hut as the structure is placed; if [village-builder](https://github.com/fatlard1993/village-builder) is installed, growing villages can construct the variant matching their own biome as a utility building, with the shallower pit the template itself carries. The door sits flush with the street, no step: a villager with business to do walks to the nearest latrine within about 32 blocks, stands at the pit rim, and deposits into the pit.
-- **The compost pit rule**: poop layers stacked on top of a poop block count as held in, so they keep climbing to the full 8 layers and the ninth deposit converts the stack into a new full poop block. This works anywhere, not just latrines, so any poop block you place becomes the seed of a slowly rising compost column: standing on one counts as contained, so the stack above it packs down into another block instead of stopping at eight. A latrine pit therefore fills itself into solid poop blocks over time; clean it out by mining (shovel), which is the harvest.
+- **The compost pit rule**: poop layers stacked on top of a poop block count as held in, so they keep climbing to the full 8 layers and the ninth deposit converts the stack into a new full poop block. This works anywhere, not just latrines, so any poop block you place becomes the seed of a slowly rising compost column. A latrine pit therefore fills itself into solid poop blocks over time; clean it out by mining (shovel), which is the harvest.
 - **No latrine?** Villagers fall back to the communal street pile (the same one llamas use), or failing that, wherever they happen to be standing. Streets of a latrine-less village will show it.
 - **Llama etiquette, amended**: llamas actively avoid latrine stacks and stick to street piles. The latrine is for villagers; the llama knows its place.
 - **Latrine quests**: with [village-quests](https://github.com/fatlard1993/village-quests) installed, villagers hand out latrine work: shovelling a town whose streets have accumulated too many open-air piles, cleaning out a pit that has filled with converted poop blocks (mine and deliver the proof), and digging a village its first latrine, with the quest text teaching the seed-block mechanic outright. The dig reward includes spare seed blocks, so the practice spreads. Scooping a pile of poop or guano inside a village earns a little reputation too, at most once a minute. And mind where you go: a villager who watches you poop in the open remembers, and will bring it up. A covered pit keeps your business your own.
 - **The poopsmith**: rarely, a nitwit is born to a higher calling. Nothing about the villager changes except that it is, quietly and permanently, a poopsmith, and it wears its orange work gloves with pride.
 
-## The Guano Economy
+## The guano economy
 
 Bats finally earn their keep. Every bat drops guano roughly once per day on its own schedule, and the guano falls from the roost: it lands as a pale grey layer on the first surface below, cave floors included. Guano layers stack like poop layers but never rot: a roost builds a bed of it where it falls, eight layers deep and then packed into guano blocks, open cave floor or not, for somebody to come and quarry. A shovel harvests one guano per layer, and breaking guano without one forces the growth out of it the way it does for poop.
 
@@ -104,7 +102,7 @@ Bats finally earn their keep. Every bat drops guano roughly once per day on its 
 
 ### Pandorical
 
-Poopsmith goes on the server only, and **Pandorical is required there and on every player's client**: the piles, blocks and items are new to the game, and a client without Pandorical has no entry for them. Pandorical also draws the digestive bar and carries the poop key, so no Poopsmith jar is needed on a client.
+Poopsmith goes on the server only, beside [Fabric API](https://modrinth.com/mod/fabric-api), and **[Pandorical](https://github.com/fatlard1993/pandorical) is required there and on every player's client**: the piles, blocks and items are new to the game, and a client without Pandorical has no entry for them. Pandorical also draws the digestive bar and carries the poop key, so no Poopsmith jar is needed on a client.
 
 ### Demo
 
