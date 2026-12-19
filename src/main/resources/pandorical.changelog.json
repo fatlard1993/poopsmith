@@ -4,6 +4,9 @@
 	],
 	"group": "Food and farming",
 	"versions": {
+		"1.3.17": [
+			"The readme shows the mod at work in pictures that each earn their place, cropped to their subject and no heavier than a readme needs."
+		],
 		"1.3.16": [
 			"Aiming a poop behind you no longer needs sneak held with the key: a Poop behind button in the action menus, or /poop behind, aims it standing up."
 		],
