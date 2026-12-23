@@ -1,0 +1,5 @@
+{
+  "wants": { "id": "minecraft:emerald", "count": 3 },
+  "gives": { "id": "poopsmith:bat_box" },
+  "max_uses": 1
+}
