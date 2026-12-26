@@ -4,6 +4,9 @@
 	],
 	"group": "Food and farming",
 	"versions": {
+		"1.3.21": [
+			"Villagers ask for help with the toilet and the streets in plain words."
+		],
 		"1.3.20": [
 			"The toilet pit quest says a poop block is nine poop, and where to find it."
 		],
