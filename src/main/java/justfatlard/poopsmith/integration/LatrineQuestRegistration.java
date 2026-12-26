@@ -92,7 +92,7 @@ public final class LatrineQuestRegistration {
 			if (witnessed == null || !witnessed.equals(player.getUUID())) return List.of();
 			return List.of(new justfatlard.village_quests.api.DialogueRegistry.DialogueOption(
 				"poopsmith_witness",
-				net.minecraft.network.chat.Component.literal("About... what you saw."),
+				net.minecraft.network.chat.Component.literal("About what you saw..."),
 				-1000, 1000));
 		});
 
@@ -105,10 +105,10 @@ public final class LatrineQuestRegistration {
 				justfatlard.village_quests.api.VillageQuestsAPI.modifyPlayerReputation(
 					player, villager.blockPosition(), WITNESS_REPUTATION_DING, "public indecency");
 				String[] lines = {
-					"I saw you. Behind the well. We have a privy.",
-					"We don't speak of it. But we both know. The latrine has a door for a reason.",
-					"Some things can't be unseen. Use the pit like everyone else. Please.",
-					"Your business is your business. In the pit, it stays that way.",
+					"I saw you poop outside! Please use the toilet next time.",
+					"Everybody saw you, you know. The village has a toilet. Please use it!",
+					"Please don't poop in the street! We have to walk there.",
+					"You can use our toilet pit whenever you need it. Please don't go outside again.",
 				};
 				return net.minecraft.network.chat.Component.literal(
 					lines[java.util.concurrent.ThreadLocalRandom.current().nextInt(lines.length)]);

@@ -28,16 +28,19 @@ public class CleanupTownQuest extends VillagerQuest {
 	@Override
 	public String getDescription() {
 		String[] descriptions = {
-			requesterName + ": \"Have you smelled the street? Of course you have. Everyone has. Shovel the piles up, all of them, and this town might pass for civilized again.\"",
-			requesterName + ": \"Between the llamas and... certain individuals, the lanes are a disgrace. Take a shovel to every pile in the open and I'll see you're thought well of.\"",
-			requesterName + ": \"The town reeks and nobody's owning it. Clear the piles off the streets. A shovel gets you the goods back, if that sweetens it.\"",
+			requesterName + ": \"The streets are full of poop! Would you clean up all of it, and the bat droppings too? A "
+				+ "shovel works best.\"",
+			requesterName + ": \"I keep stepping in poop when I walk through the village! Would you take a shovel and clear "
+				+ "all of it off the streets?\"",
+			requesterName + ": \"The village smells awful. Would you clear all the poop off the streets? If you use a shovel "
+				+ "you can keep it, and it helps crops grow.\"",
 		};
 		return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
 	}
 
 	@Override
 	public String getObjective() {
-		return "Shovel up the open-air poop and guano piles around the village";
+		return "Shovel up all the poop and guano lying around the village";
 	}
 
 	@Override
@@ -49,9 +52,9 @@ public class CleanupTownQuest extends VillagerQuest {
 	@Override
 	public void onComplete(ServerPlayer player) {
 		String[] responses = {
-			"*breathes in deliberately* Air. Just air. You have no idea what you've given us.",
-			"The streets are streets again. That was honest work and everyone saw you do it.",
-			"Clean. Actually clean. Enjoy it while it lasts; the llamas certainly won't let it.",
+			"It smells so much better! Thank you!",
+			"The streets are clean again! Everybody's happy about it. Thank you!",
+			"It's all gone! Now I can walk to work without looking at my feet. Thank you!",
 		};
 		justfatlard.village_quests.util.VillagerVoice.queue(player, this.getVillagerUuid(), requesterName,
 			responses[ThreadLocalRandom.current().nextInt(responses.length)]);
