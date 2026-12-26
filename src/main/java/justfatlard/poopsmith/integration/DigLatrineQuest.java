@@ -34,16 +34,16 @@ public class DigLatrineQuest extends VillagerQuest {
 	@Override
 	public String getDescription() {
 		String[] descriptions = {
-			requesterName + ": \"This village has no latrine and I have opinions about the streets. Dig a pit near the houses, two or three deep, and line the bottom with a poop block. Yes, a poop block. That is how a privy seeds itself: the pit fills on its own from there.\"",
-			requesterName + ": \"We need a proper privy. Dig down a couple of blocks, put a poop block at the bottom, and leave the rest to nature. The seed block does the work. Do not ask me how we learned this.\"",
-			requesterName + ": \"Every decent village has a pit. Ours has streets. Dig one a few blocks deep, set a poop block at its floor, and the village will handle the filling. Enthusiastically.\"",
+			requesterName + ": \"We haven't got a toilet in this village, and the streets are disgusting! Would you dig us a pit near the houses, two or three blocks deep, and put a poop block at the bottom?\"",
+			requesterName + ": \"We need a proper toilet! Would you dig a hole two or three blocks deep and put a poop block at the bottom? Then we'll all know what it's for.\"",
+			requesterName + ": \"Every village should have a toilet, and ours hasn't got one. Would you dig a pit near the houses for us? It needs a poop block at the bottom.\"",
 		};
 		return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
 	}
 
 	@Override
 	public String getObjective() {
-		return "Dig a pit 2-3 blocks deep near the village and place a poop block at its bottom";
+		return "Dig a pit 2 or 3 blocks deep near the houses and put a poop block at the bottom. Nine poop make one block, and you can shovel poop up from the streets";
 	}
 
 	/**
@@ -78,9 +78,9 @@ public class DigLatrineQuest extends VillagerQuest {
 	public void onComplete(ServerPlayer player) {
 		player.getInventory().add(new ItemStack(Main.POOP_BLOCK_ITEM, 2));
 		String[] responses = {
-			"A pit of our own. *wipes eye* Take these spares and start the next one yourself, wherever the need finds you.",
-			"You dug it, you seeded it, and now it belongs to everyone. Here are two more seeds. Spread the practice.",
-			"That is fine civic work. Keep these poop blocks; a traveler who can found a privy is welcome anywhere.",
+			"We've got a toilet at last! Here are two more poop blocks, in case you want to dig another one.",
+			"Thank you so much! It's going to smell a lot better around here. Take these two poop blocks.",
+			"That's perfect! Take these poop blocks. You can dig one at your own house!",
 		};
 		justfatlard.village_quests.util.VillagerVoice.queue(player, this.getVillagerUuid(), requesterName,
 			responses[ThreadLocalRandom.current().nextInt(responses.length)]);
