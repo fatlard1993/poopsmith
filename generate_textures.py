@@ -97,6 +97,40 @@ def poop_pile(size, seed, base=BROWN, dark=DARK, darker=DARKER, light=LIGHT):
     return rows
 
 
+# How much is gone at each picture of it being eaten, as Let's Cook has its food.
+BITES = (0.25, 0.45, 0.65)
+
+
+def bitten(sprite, eaten, seed):
+    """The sprite with bites out of its top right corner, the end a held item points at the mouth:
+    scalloped with tooth marks, the new edge in shadow, and nothing left floating beside it."""
+    solid = {(x, y) for y, row in enumerate(sprite) for x, pixel in enumerate(row) if pixel[3]}
+    near, far = max(x - y for x, y in solid), min(x - y for x, y in solid)
+    cut = near - eaten * (near - far)
+    edge = sorted(p for p in solid if abs(p[0] - p[1] - cut) < 1)
+    teeth = random.Random(seed).sample(edge, max(1, len(edge) // 4))
+    left = {(x, y) for x, y in solid
+            if x - y <= cut and all((x - a) ** 2 + (y - b) ** 2 > 2.2 for a, b in teeth)}
+    beside = lambda x, y: ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1))
+    pieces = []
+    while left:
+        piece, todo = set(), [min(left)]
+        while todo:
+            p = todo.pop()
+            if p in left:
+                left.discard(p)
+                piece.add(p)
+                todo += beside(*p)
+        pieces.append(piece)
+    body = max(pieces, key=len)
+    out = [[CLEAR] * len(row) for row in sprite]
+    for x, y in body:
+        r, g, b, a = sprite[y][x]
+        bite = any(p in solid and p not in body for p in beside(x, y))
+        out[y][x] = (round(r * 0.55), round(g * 0.55), round(b * 0.55), a) if bite else (r, g, b, a)
+    return out
+
+
 def planks(size, seed):
     """Horizontal plank rows with grain flecks and dark seams."""
     rng = random.Random(seed)
@@ -330,8 +364,10 @@ write_png(os.path.join(OUT, "textures/block/guano.png"),
           speckle(16, GUANO, [GUANO_DARK, GUANO_DARKER, GUANO_LIGHT], 0.30, seed=4451))
 write_png(os.path.join(OUT, "textures/block/guano_block.png"),
           speckle(16, GUANO, [GUANO_DARK, GUANO_DARKER, GUANO_LIGHT, GUANO_DARK], 0.38, seed=7793))
-write_png(os.path.join(OUT, "textures/item/guano.png"),
-          poop_pile(16, seed=9241, base=GUANO, dark=GUANO_DARK, darker=GUANO_DARKER, light=GUANO_LIGHT))
+guano = poop_pile(16, seed=9241, base=GUANO, dark=GUANO_DARK, darker=GUANO_DARKER, light=GUANO_LIGHT)
+write_png(os.path.join(OUT, "textures/item/guano.png"), guano)
+for stage, eaten in enumerate(BITES):
+    write_png(os.path.join(OUT, "textures/item/eating/guano_%d.png" % stage), bitten(guano, eaten, stage))
 write_png(os.path.join(OUT, "textures/block/bat_box_side.png"), planks(16, seed=3307))
 write_png(os.path.join(OUT, "textures/block/bat_box_front.png"), bat_box_front(16, seed=3307))
 

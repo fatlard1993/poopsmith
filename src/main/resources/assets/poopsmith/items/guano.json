@@ -1,6 +1,69 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "poopsmith:item/guano"
+    "type": "minecraft:condition",
+    "property": "minecraft:using_item",
+    "on_true": {
+      "type": "minecraft:range_dispatch",
+      "property": "minecraft:use_duration",
+      "entries": [
+        {
+          "threshold": 10,
+          "model": {
+            "type": "minecraft:model",
+            "model": "poopsmith:item/eating/guano_0"
+          }
+        },
+        {
+          "threshold": 20,
+          "model": {
+            "type": "minecraft:model",
+            "model": "poopsmith:item/eating/guano_1"
+          }
+        },
+        {
+          "threshold": 27,
+          "model": {
+            "type": "minecraft:model",
+            "model": "poopsmith:item/eating/guano_2"
+          }
+        }
+      ],
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "poopsmith:item/guano"
+      }
+    },
+    "on_false": {
+      "type": "minecraft:select",
+      "property": "minecraft:custom_model_data",
+      "index": 0,
+      "cases": [
+        {
+          "when": "bites_1",
+          "model": {
+            "type": "minecraft:model",
+            "model": "poopsmith:item/eating/guano_0"
+          }
+        },
+        {
+          "when": "bites_2",
+          "model": {
+            "type": "minecraft:model",
+            "model": "poopsmith:item/eating/guano_1"
+          }
+        },
+        {
+          "when": "bites_3",
+          "model": {
+            "type": "minecraft:model",
+            "model": "poopsmith:item/eating/guano_2"
+          }
+        }
+      ],
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "poopsmith:item/guano"
+      }
+    }
   }
 }

@@ -14,7 +14,8 @@
 			"justfatlard.poopsmith.gametest.DispenserThrows",
 			"justfatlard.poopsmith.gametest.StandInsSoundAlike",
 			"justfatlard.poopsmith.gametest.AimedFromMenu",
-			"justfatlard.poopsmith.gametest.TraderCurio"
+			"justfatlard.poopsmith.gametest.TraderCurio",
+			"justfatlard.poopsmith.gametest.GuanoEaten"
 		]
 	},
 	"depends": {
