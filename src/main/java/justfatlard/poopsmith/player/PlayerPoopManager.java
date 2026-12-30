@@ -275,7 +275,7 @@ public final class PlayerPoopManager {
 			// A player's poop falls as far as there is world to fall through: a clear column
 			// off a ledge lands at its bottom, however deep, and DropTheater plays the whole
 			// descent - whistle down, then splat, sploosh or sizzle for what it met. Scatter
-			// is only for a column that is blocked partway or ends in the void.
+			// is only for a place with no room for it at all.
 			net.minecraft.core.BlockPos from = aim;
 			PoopPlacement.Landing landing =
 				PoopPlacement.depositWithDrop(world, aim, aim.getY() - world.getMinY(), player)
@@ -287,7 +287,7 @@ public final class PlayerPoopManager {
 					from.getY() - world.getMinY(), player).orElse(null);
 			}
 			if (landing == null) {
-				// The column is blocked or bottomless. It comes apart on the way down and
+				// There is no room for it anywhere. It comes apart and
 				// feeds whatever it reaches instead of vanishing.
 				PoopPlacement.scatterFrom(world, aim);
 			}

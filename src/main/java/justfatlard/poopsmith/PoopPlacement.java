@@ -307,7 +307,8 @@ public final class PoopPlacement {
 	/** What a falling deposit met at the bottom, and where. */
 	public record Landing(BlockPos pos, Medium medium) {}
 
-	public enum Medium { GROUND, WATER, LAVA }
+	/** {@code VOID} is a fall with no bottom: gone, at the lowest place the world has. */
+	public enum Medium { GROUND, WATER, LAVA, VOID }
 
 	/**
 	 * A deposit whose column never offered a landing: nothing lands, but whatever is underneath
@@ -345,6 +346,8 @@ public final class PoopPlacement {
 		// Whether the aimed spot was empty. It is the difference between "there is nowhere for
 		// this to go" and "this exact tile will not hold it", and those want opposite answers.
 		boolean roomAtOrigin = false;
+		BlockPos last = origin;
+		boolean stopped = false;
 
 		for (int dy = 0; dy <= maxDrop; dy++) {
 			BlockPos pos = origin.below(dy);
@@ -366,22 +369,46 @@ public final class PoopPlacement {
 				// Aimed at a heap that has stopped taking layers: let it slide
 				// aside down there rather than bouncing the whole deposit back
 				// to the aimer's own feet
-				return deposit(world, pos, source).map(p -> new Landing(p, Medium.GROUND));
+				Optional<BlockPos> slid = deposit(world, pos, source);
+				if (slid.isPresent() || dy == 0) return slid.map(p -> new Landing(p, Medium.GROUND));
+				return Optional.of(burst(world, pos));
 			}
-			if (dy == 0) roomAtOrigin = state.isAir() || state.canBeReplaced();
+			boolean open = state.isAir() || state.canBeReplaced();
+			if (dy == 0) roomAtOrigin = open;
 
-			if (!state.isAir() && !state.canBeReplaced()) break;
+			// Leaves hold no pile and stop no fall: it drops through a treetop to the ground under it.
+			if (!open && !(dy > 0 && state.is(BlockTags.LEAVES))) {
+				stopped = true;
+				break;
+			}
+			last = pos;
 		}
 
-		// The column held nothing. If there was room where it was aimed, the ground under it
-		// simply cannot carry a pile - a bottom slab, a stair, anything whose top is not a full
-		// face - and the answer is the one a full heap already gets: slide aside and land next
-		// to it. Scattering there was the poop dissolving into a puff of fertiliser on ordinary
-		// flat ground, which reads as the mechanic failing rather than happening.
-		if (roomAtOrigin) {
-			return deposit(world, origin, source).map(landed -> new Landing(landed, Medium.GROUND));
+		if (!roomAtOrigin) return Optional.empty();
+		if (!stopped) return Optional.of(new Landing(last, Medium.VOID));
+
+		// It came down on something that cannot carry a pile: a bottom slab, a stair, a fence. It
+		// slides aside there, at the bottom of its fall and never back up at the ledge it fell from,
+		// and bursts where it hit if nothing beside it holds a pile either.
+		if (!last.equals(origin)) {
+			BlockPos hit = last;
+			return Optional.of(deposit(world, last, source).map(p -> new Landing(p, Medium.GROUND)).orElseGet(() -> burst(world, hit)));
 		}
-		return Optional.empty();
+
+		// No fall at all: next to where it was aimed, the aimer's own feet last.
+		for (BlockPos pos : spreadOrder(origin, world.getRandom())) {
+			if (pos.equals(source.blockPosition()) || !tryDepositAt(world, pos, Main.POOP_LAYER_BLOCK)) continue;
+			PoopOwners.record(world, pos, source);
+			faceLike(world, pos, source);
+			return Optional.of(new Landing(pos, Medium.GROUND));
+		}
+		return deposit(world, origin, source).map(landed -> new Landing(landed, Medium.GROUND));
+	}
+
+	/** It comes apart where it hit, and feeds the ground there. */
+	private static Landing burst(ServerLevel world, BlockPos hit) {
+		fertilizeAround(world, hit);
+		return new Landing(hit, Medium.GROUND);
 	}
 
 	// Water pooping: no layer survives underwater, so the poop disperses as a

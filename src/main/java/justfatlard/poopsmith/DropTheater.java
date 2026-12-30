@@ -96,6 +96,12 @@ public final class DropTheater {
 		}
 
 		private void splat() {
+			ServerPlayer pooper = this.world.getServer().getPlayerList().getPlayer(this.pooper);
+			if (this.medium == PoopPlacement.Medium.VOID) {
+				// Nothing to hit, so nothing to hear.
+				if (pooper != null) Main.POOP_DROPPED.trigger(pooper, this.drop);
+				return;
+			}
 			float volume = Math.min(SPLAT_MAX_VOLUME,
 				SPLAT_BASE_VOLUME + this.drop * SPLAT_VOLUME_PER_BLOCK);
 			// The arrival sounds like what it arrived in: splat on ground, sploosh into
@@ -104,6 +110,7 @@ public final class DropTheater {
 				case GROUND -> SoundEvents.SLIME_BLOCK.breakSound().orElseThrow().value();
 				case WATER -> SoundEvents.GENERIC_SPLASH;
 				case LAVA -> SoundEvents.LAVA_EXTINGUISH;
+				case VOID -> throw new IllegalStateException("nothing to land on");
 			};
 			if (this.medium == PoopPlacement.Medium.WATER) {
 				PoopPlacement.waterPoopAt(this.world,
@@ -113,19 +120,18 @@ public final class DropTheater {
 				this.landed.getX() + 0.5, this.landed.getY(), this.landed.getZ() + 0.5,
 				impact, SoundSource.NEUTRAL, volume, 0.8F);
 
-			ServerPlayer player = this.world.getServer().getPlayerList().getPlayer(this.pooper);
-			if (player == null) return;
+			if (pooper == null) return;
 
 			// The echo: what a splat that far down sounds like from up here. Skipped for short
 			// hops, where the real one is already in earshot and a double splat reads as a bug.
 			if (this.drop > ECHO_ONLY_PAST_BLOCKS) {
 				float echo = Math.max(ECHO_MIN_VOLUME,
 					ECHO_BASE_VOLUME - this.drop * ECHO_FADE_PER_BLOCK);
-				this.world.playSound(null, player.getX(), player.getY(), player.getZ(),
+				this.world.playSound(null, pooper.getX(), pooper.getY(), pooper.getZ(),
 					impact, SoundSource.NEUTRAL, Math.min(echo, 0.6F), 1.1F);
 			}
 
-			Main.POOP_DROPPED.trigger(player, this.drop);
+			Main.POOP_DROPPED.trigger(pooper, this.drop);
 		}
 	}
 
