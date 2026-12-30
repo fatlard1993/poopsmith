@@ -4,6 +4,9 @@
 	],
 	"group": "Food and farming",
 	"versions": {
+		"1.3.23": [
+			"A poop aimed off a cliff always goes down it: through treetops to the ground, and never back onto the ledge."
+		],
 		"1.3.22": [
 			"Guano goes down a bite at a time as you eat it."
 		],
