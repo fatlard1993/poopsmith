@@ -1,6 +1,7 @@
 package justfatlard.poopsmith.mixin;
 
 import justfatlard.pandorical.api.PandoricalApi;
+import justfatlard.poopsmith.LatrineSeat;
 import justfatlard.poopsmith.Main;
 import justfatlard.poopsmith.PoopPlacement;
 import net.minecraft.core.BlockPos;
@@ -64,6 +65,12 @@ public abstract class VillagerMixin {
 	@Unique private int poopsmith$poopTimer = Integer.MIN_VALUE;
 	@Unique private BlockPos poopsmith$tripTarget;
 	@Unique private int poopsmith$tripTicks;
+	/** How long it has sat on the seat over the pit this trip, 0 before it does. */
+	@Unique private int poopsmith$satTicks;
+	@Unique private static final int GO_AFTER_TICKS = 40;
+	@Unique private static final int GET_UP_AFTER_TICKS = 80;
+	/** Near enough to a seat to sit down on it: beside it, a step up or down. */
+	@Unique private static final double REACH_SEAT_SQ = 3.0;
 
 	// Rolled at most once per villager, nitwits only, then persisted: once a
 	// poopsmith, always a poopsmith. Purely cosmetic: Pandorical clients see
@@ -93,6 +100,7 @@ public abstract class VillagerMixin {
 			poopsmith$tickTrip(world, self);
 			return;
 		}
+		LatrineSeat.standUp(self);
 
 		if (poopsmith$poopTimer == Integer.MIN_VALUE) {
 			poopsmith$poopTimer = 1 + self.getRandom().nextInt(FULL_DAY_TICKS);
@@ -114,6 +122,7 @@ public abstract class VillagerMixin {
 		}
 		poopsmith$tripTarget = target;
 		poopsmith$tripTicks = 0;
+		poopsmith$satTicks = 0;
 	}
 
 	@Unique
@@ -121,7 +130,28 @@ public abstract class VillagerMixin {
 		poopsmith$tripTicks++;
 		BlockPos target = poopsmith$tripTarget;
 
-		if (self.blockPosition().distSqr(target) <= ARRIVE_DIST_SQ) {
+		if (poopsmith$satTicks > 0) {
+			poopsmith$tickSitting(world, self, target);
+			return;
+		}
+
+		boolean beside = self.blockPosition().distSqr(target) <= ARRIVE_DIST_SQ;
+		boolean late = poopsmith$tripTicks >= TRIP_TIMEOUT_TICKS;
+		LatrineSeat seat = late || self.isPassenger() ? null : LatrineSeat.over(world, target).orElse(null);
+		if (seat != null) {
+			// Somebody on it already is waited for; whoever has waited the whole trip goes at the edge.
+			if (self.blockPosition().distSqr(seat.on()) <= REACH_SEAT_SQ) {
+				if (seat.sit(world, self)) {
+					poopsmith$satTicks = 1;
+					self.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);
+				}
+				return;
+			}
+			poopsmith$walkTo(self, seat.on());
+			return;
+		}
+
+		if (beside) {
 			poopsmith$endTrip(self);
 			if (self.isInWater()) {
 				// Wading villager at the pit's edge: disperse rather than
@@ -142,20 +172,40 @@ public abstract class VillagerMixin {
 		BlockState targetState = world.getBlockState(target);
 		boolean stillOpen = targetState.is(Main.POOP_LAYER_BLOCK)
 			|| targetState.isAir() || targetState.canBeReplaced();
-		if (!stillOpen || poopsmith$tripTicks >= TRIP_TIMEOUT_TICKS) {
+		if (!stillOpen || late) {
 			poopsmith$endTrip(self);
 			poopsmith$poopInPlace(world, self);
 			return;
 		}
 
+		poopsmith$walkTo(self, target);
+	}
+
+	/** Goes partway through the sitting, and gets up at the end of it; thrown off it before it went, it tries again soon. */
+	@Unique
+	private void poopsmith$tickSitting(ServerLevel world, Villager self, BlockPos target) {
+		poopsmith$satTicks++;
+		boolean gone = poopsmith$satTicks > GO_AFTER_TICKS;
+		if (self.isPassenger() && !self.getBrain().isActive(Activity.PANIC)) {
+			if (poopsmith$satTicks == GO_AFTER_TICKS && PoopPlacement.deposit(world, target, self).isPresent()) PoopPlacement.playFart(world, self);
+			if (poopsmith$satTicks < GET_UP_AFTER_TICKS) return;
+		}
+		LatrineSeat.standUp(self);
+		poopsmith$endTrip(self);
+		if (gone) poopsmith$reseed(self);
+		else poopsmith$poopTimer = RETRY_TICKS;
+	}
+
+	@Unique
+	private void poopsmith$walkTo(Villager self, BlockPos to) {
 		// Fleeing outranks the urge; the trip clock keeps running so a long
 		// panic still resolves via the timeout
 		if (self.getBrain().isActive(Activity.PANIC)) return;
 
 		self.getBrain().setMemoryWithExpiry(MemoryModuleType.WALK_TARGET,
-			new WalkTarget(target, WALK_SPEED, CLOSE_ENOUGH_DIST), MEMORY_TTL_TICKS);
+			new WalkTarget(to, WALK_SPEED, CLOSE_ENOUGH_DIST), MEMORY_TTL_TICKS);
 		self.getBrain().setMemoryWithExpiry(MemoryModuleType.LOOK_TARGET,
-			new BlockPosTracker(target), MEMORY_TTL_TICKS);
+			new BlockPosTracker(to), MEMORY_TTL_TICKS);
 	}
 
 	@Unique
