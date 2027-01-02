@@ -255,7 +255,7 @@ public final class PlayerPoopManager {
 			boolean aiming = accidentMessageKey == null && (behind || player.isShiftKeyDown());
 			net.minecraft.core.BlockPos aim = aiming
 				? player.blockPosition().relative(player.getDirection().getOpposite())
-				: player.blockPosition();
+				: PoopPlacement.under(world, player);
 
 			// Aimed at a crop, it is manure: the plant gets the growth and no pile is left in
 			// the row, and a double deuce feeds the plants round it too. A crop grown out
@@ -317,7 +317,7 @@ public final class PlayerPoopManager {
 			if (doubleDeuce) {
 				boolean followed = landing != null && PoopPlacement.depositWithDrop(world, from,
 					from.getY() - world.getMinY(), player).isPresent();
-				if (!followed) PoopPlacement.deposit(world, player.blockPosition(), player);
+				if (!followed) PoopPlacement.deposit(world, aiming ? player.blockPosition() : aim, player);
 			}
 		}
 

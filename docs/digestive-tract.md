@@ -14,4 +14,6 @@ The bar is per player and survives a relog. It does **not** survive a death: you
 
 ## Bed accidents
 
+Sitting, on a cushion or a [Minicraft](https://github.com/fatlard1993/minicraft) seat, it goes straight down through the seat. Put a pit or water under your toilet and that is where it lands; with a floor under it, it lies on the seat, for a shovel to take off again. The Poop behind button still aims it behind you.
+
 Going to sleep on a nearly full intestine is a roll of the dice: nothing at 70 or under, ramping to about 1 in 3 just short of full. A full bar or the runs is no roll at all: it happens. It lands a couple of seconds into the sleep screen, close enough to hear, as a pile on the bed, sitting on the mattress, which a shovel takes off again. The bar empties and the hunger point is spent as if you had gone properly, and you wake to a quiet "Not again". The bed itself is left alone.

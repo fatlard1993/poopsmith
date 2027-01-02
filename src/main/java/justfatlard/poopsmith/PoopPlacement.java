@@ -8,6 +8,8 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.vehicle.VehicleEntity;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.StemBlock;
@@ -338,6 +340,26 @@ public final class PoopPlacement {
 		if (here.isAir() || here.canBeReplaced() || here.getBlock() instanceof PoopLayerBlock) return origin;
 		BlockState up = world.getBlockState(origin.above());
 		return up.isAir() || up.canBeReplaced() ? origin.above() : origin;
+	}
+
+	/**
+	 * Where somebody goes who is not aiming: at their feet, or sitting, straight down through the seat.
+	 * With a pit or water under it that is where it falls, and with a floor under it, it lies on the
+	 * seat. A seat that is a whole block, a cushion on the floor, is the floor and is not fallen through.
+	 */
+	public static BlockPos under(ServerLevel world, Entity who) {
+		Entity seat = who.getVehicle();
+		if (seat == null || seat instanceof LivingEntity || seat instanceof VehicleEntity) return who.blockPosition();
+		BlockPos on = BlockPos.containing(seat.getX(), seat.getY() - 0.01, seat.getZ());
+		BlockState sat = world.getBlockState(on);
+		if (isRoom(sat) || !isRoom(world.getBlockState(on.above()))) return who.blockPosition();
+		boolean whole = Block.isFaceFull(sat.getBlockSupportShape(world, on), Direction.UP);
+		return !whole && isRoom(world.getBlockState(on.below())) ? on.below() : on.above();
+	}
+
+	/** Whether a pile falls through here or lies here already. */
+	static boolean isRoom(BlockState state) {
+		return state.isAir() || state.canBeReplaced() || state.getBlock() instanceof PoopLayerBlock;
 	}
 
 	public static Optional<Landing> depositWithDrop(ServerLevel world, BlockPos origin, int maxDrop,

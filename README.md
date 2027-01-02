@@ -14,7 +14,7 @@ Animals drop layers on their own daily schedule, players carry a digestive tract
 
 - **Piles stack like snow**, one to eight layers, and a busy spot spreads into a wide field rather than growing a tower. A pile has no collision at any depth. Shovel is the right tool.
 - **Layers rot away**, a layer at a time, and a rotting layer feeds the ground below it. An animal standing in a crop when it goes leaves no pile: the crop gets a bonemeal's growth on the spot.
-- **Poop with a keybind** (default `G`) or `/poop`, once the bar is at 20 or more, or involuntarily at 100. Sneak while pooping to aim it one block behind you.
+- **Poop with a keybind** (default `G`) or `/poop`, once the bar is at 20 or more, or involuntarily at 100. Sneak while pooping to aim it one block behind you. Sitting, it goes down through the seat.
 - **Villagers use the latrine** if the village built one, and fall back to the street if not.
 - **Bats drop guano.** Eating guano cures active diarrhea on the spot, and 1 guano + 1 charcoal + 1 sulfur makes 5 gunpowder.
 

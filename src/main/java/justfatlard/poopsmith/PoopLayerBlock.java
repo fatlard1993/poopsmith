@@ -186,12 +186,40 @@ public class PoopLayerBlock extends Block {
 		net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK,
 			net.minecraft.resources.Identifier.fromNamespaceAndPath(Main.MOD_ID, "supports_a_pile"));
 
+	/**
+	 * Builds of any height, seats most of all: a pile rests on what stands in the middle of one, as
+	 * whoever sits on it does.
+	 */
+	public static final net.minecraft.tags.TagKey<Block> HOLDS_IN_THE_MIDDLE =
+		net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK,
+			net.minecraft.resources.Identifier.fromNamespaceAndPath(Main.MOD_ID, "holds_a_pile_in_the_middle"));
+
+	/** Lower than this and a pile would hang in the air over it. */
+	private static final double LOWEST_MIDDLE = 0.25D;
+	/** Up to here a pile sits down into the block, as it does on a bed. */
+	private static final double LOW_MIDDLE = 0.75D;
+
+	/** How high the middle of the build here stands, or all of it where the middle is open; 0 for anything else. */
+	private static double middleOf(LevelReader world, BlockPos pos) {
+		BlockState state = world.getBlockState(pos);
+		if (!state.is(HOLDS_IN_THE_MIDDLE)) return 0;
+		VoxelShape shape = state.getCollisionShape(world, pos);
+		if (shape.isEmpty()) return 0;
+		double lowest = Double.POSITIVE_INFINITY;
+		for (double z : new double[] {0.49D, 0.51D}) for (double x : new double[] {0.49D, 0.51D}) {
+			double top = shape.max(Direction.Axis.Y, z, x);
+			if (Double.isFinite(top)) lowest = Math.min(lowest, top);
+		}
+		return Double.isFinite(lowest) ? lowest : shape.max(Direction.Axis.Y);
+	}
+
 	@Override
 	protected boolean canSurvive(BlockState state, LevelReader world, BlockPos pos) {
 		BlockState below = world.getBlockState(pos.below());
 		return below.is(SUPPORTS_A_PILE)
 			|| Block.isFaceFull(below.getBlockSupportShape(world, pos.below()), Direction.UP)
-			|| (below.is(this) && below.getValue(LAYERS) == MAX_LAYERS);
+			|| (below.is(this) && below.getValue(LAYERS) == MAX_LAYERS)
+			|| middleOf(world, pos.below()) >= LOWEST_MIDDLE;
 	}
 
 	@Override
@@ -217,7 +245,9 @@ public class PoopLayerBlock extends Block {
 	}
 
 	public static boolean onBed(LevelReader world, BlockPos pos) {
-		return world.getBlockState(pos.below()).is(net.minecraft.tags.BlockTags.BEDS);
+		if (world.getBlockState(pos.below()).is(net.minecraft.tags.BlockTags.BEDS)) return true;
+		double middle = middleOf(world, pos.below());
+		return middle > 0 && middle <= LOW_MIDDLE;
 	}
 
 	private VoxelShape shapeOf(BlockState state) {
